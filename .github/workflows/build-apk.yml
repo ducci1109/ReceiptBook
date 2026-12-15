@@ -23,6 +23,6 @@ jobs:
         if: github.ref == 'refs/heads/main'
         with:
           tag_name: build-${{ github.run_number }}
-          name: 영수증 가계부 v1.0 (빌드 ${{ github.run_number }})
+          name: 영수증 가계부 (빌드 ${{ github.run_number }})
           make_latest: true
           files: ReceiptBook.apk
