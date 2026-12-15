@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,9 +13,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: echo "ANDROID_HOME=$ANDROID_HOME" && ls $ANDROID_HOME/platforms
       - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp app/build/outputs/apk/debug/app-debug.apk ReceiptBook.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ReceiptBook-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ReceiptBook.apk
+      - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: 영수증 가계부 v1.0 (빌드 ${{ github.run_number }})
+          make_latest: true
+          files: ReceiptBook.apk
