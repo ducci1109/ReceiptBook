@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 영수증 종이 (아래 톱니 모양) -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M36,28 L72,28 L72,78 L68,74 L64,78 L60,74 L56,78 L52,74 L48,78 L44,74 L40,78 L36,74 Z" />
+    <path android:fillColor="#1A73E8" android:pathData="M42,38 h24 v3 h-24 z" />
+    <path android:fillColor="#9DB9F0" android:pathData="M42,46 h18 v3 h-18 z" />
+    <path android:fillColor="#9DB9F0" android:pathData="M42,53 h20 v3 h-20 z" />
+    <path android:fillColor="#1A73E8" android:pathData="M42,62 h10 v4 h-10 z" />
+    <path android:fillColor="#1A73E8" android:pathData="M56,62 h10 v4 h-10 z" />
+</vector>
