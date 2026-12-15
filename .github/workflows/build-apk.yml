@@ -13,7 +13,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Build
+        run: |
+          chmod +x gradlew
+          if ! ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1; then
+            msg=$(grep -E "^e: |error:|What went wrong|Caused by|Execution failed|> " build.log | head -40 | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Gradle build failed::$msg"
+            tail -80 build.log
+            exit 1
+          fi
       - run: cp app/build/outputs/apk/debug/app-debug.apk ReceiptBook.apk
       - uses: actions/upload-artifact@v4
         with:
